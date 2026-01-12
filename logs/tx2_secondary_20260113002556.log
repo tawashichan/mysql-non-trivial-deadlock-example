@@ -1,0 +1,31 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+--------------
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+START TRANSACTION
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT * FROM deadlock.secondary_gap WHERE group_id = 30 FOR UPDATE
+--------------
+
+Empty set (0.00 sec)
+
+--------------
+DO SLEEP(2)
+--------------
+
+Query OK, 0 rows affected (2.01 sec)
+
+--------------
+INSERT INTO deadlock.secondary_gap (id, group_id, note) VALUES (3, 30, 'from tx2')
+--------------
+
+ERROR 1213 (40001) at line 5: Deadlock found when trying to get lock; try restarting transaction
+Bye

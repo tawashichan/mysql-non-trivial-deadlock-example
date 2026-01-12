@@ -1,0 +1,14 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: deadlock
+    command:
+      - --transaction-isolation=REPEATABLE-READ
+      - --innodb-print-all-deadlocks=ON
+      - --log-error-verbosity=3
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./db/init:/docker-entrypoint-initdb.d

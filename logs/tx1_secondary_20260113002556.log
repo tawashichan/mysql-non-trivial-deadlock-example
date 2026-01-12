@@ -1,0 +1,38 @@
+mysql: [Warning] Using a password on the command line interface can be insecure.
+--------------
+SET SESSION TRANSACTION ISOLATION LEVEL REPEATABLE READ
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+START TRANSACTION
+--------------
+
+Query OK, 0 rows affected (0.00 sec)
+
+--------------
+SELECT * FROM deadlock.secondary_gap WHERE group_id = 20 FOR UPDATE
+--------------
+
+Empty set (0.01 sec)
+
+--------------
+DO SLEEP(2)
+--------------
+
+Query OK, 0 rows affected (2.00 sec)
+
+--------------
+INSERT INTO deadlock.secondary_gap (id, group_id, note) VALUES (2, 20, 'from tx1')
+--------------
+
+Query OK, 1 row affected (0.06 sec)
+
+--------------
+COMMIT
+--------------
+
+Query OK, 0 rows affected (0.01 sec)
+
+Bye
